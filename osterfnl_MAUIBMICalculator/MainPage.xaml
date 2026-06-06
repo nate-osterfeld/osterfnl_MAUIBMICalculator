@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:osterfnl_MAUIBMICalculator"
+             x:Class="osterfnl_MAUIBMICalculator.MainPage"
+             BackgroundColor="#F5F6FA">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:BoolToBrushConverter x:Key="BorderColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <local:BmiViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="BMI Calculator"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1E272C"
+                   HorizontalOptions="Start"
+                   Margin="0,0,0,10"/>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="16">
+
+                <Border Grid.Column="0" 
+                        StrokeShape="RoundRectangle 12" 
+                        StrokeThickness="2" 
+                        BackgroundColor="White"
+                        Stroke="{Binding IsMaleSelected, Converter={StaticResource BorderColorConverter}, ConverterParameter=Blue}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectGenderCommand}" CommandParameter="Male"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="16" HorizontalOptions="Center" Spacing="10">
+                        <Image Source="male.png" WidthRequest="70" HeightRequest="70"/>
+                        <Label Text="Male" FontSize="16" HorizontalOptions="Center" TextColor="#5A636A"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" 
+                        StrokeShape="RoundRectangle 12" 
+                        StrokeThickness="2" 
+                        BackgroundColor="White"
+                        Stroke="{Binding IsFemaleSelected, Converter={StaticResource BorderColorConverter}, ConverterParameter=Pink}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectGenderCommand}" CommandParameter="Female"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="16" HorizontalOptions="Center" Spacing="10">
+                        <Image Source="female.png" WidthRequest="70" HeightRequest="70"/>
+                        <Label Text="Female" FontSize="16" HorizontalOptions="Center" TextColor="#5A636A"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="20,16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Height (inches)" FontSize="15" TextColor="#5A636A" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding HeightInches}" FontSize="20" TextColor="#1E272C" FontAttributes="Bold"/>
+                    </Grid>
+                    <Slider Minimum="0" 
+                            Maximum="100" 
+                            Value="{Binding HeightInches, Mode=TwoWay}"
+                            MinimumTrackColor="#D53369"
+                            MaximumTrackColor="#E0E0E0"
+                            ThumbColor="#D53369"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="20,16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Weight (lbs)" FontSize="15" TextColor="#5A636A" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding WeightPounds}" FontSize="20" TextColor="#1E272C" FontAttributes="Bold"/>
+                    </Grid>
+                    <Slider Minimum="0" 
+                            Maximum="300" 
+                            Value="{Binding WeightPounds, Mode=TwoWay}"
+                            MinimumTrackColor="#D53369"
+                            MaximumTrackColor="#E0E0E0"
+                            ThumbColor="#D53369"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Calculate your BMI"
+                    Command="{Binding CalculateBmiCommand}"
+                    BackgroundColor="#0A1128"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="54"
+                    Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
